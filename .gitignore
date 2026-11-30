@@ -1,0 +1,35 @@
+# Environment variables
+.env
+!.env.example
+
+# SQLite Databases & WAL mode files
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache & build files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environment
+.venv/
+
+# Testing & Pytest cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Static audio cache / generated files
+static/audio/
+*.mp3
+*.wav
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
