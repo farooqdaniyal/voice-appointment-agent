@@ -146,6 +146,39 @@ uv run python -m app.chat_cli
 
 ---
 
+## Docker / Render Deployment
+
+Run both the FastAPI service (`:8000`) and the Streamlit Admin Dashboard (`:8501` at `/admin`) behind Nginx in a single container sharing `appointments.db`.
+
+### Required Environment Variables
+
+| Variable | Description |
+|---|---|
+| `GROQ_API_KEY` | Groq API key for LLM inference and Whisper STT |
+| `ADMIN_PASSWORD` | Strong administrator password for `/admin` and admin API routes |
+| `ENVIRONMENT=production` | Enables production runtime behavior |
+| `ALLOWED_ORIGINS` | Comma-separated allowed CORS origins (e.g. `https://your-app.onrender.com`) |
+
+### Build & Run Locally
+
+```bash
+docker build -t voice-appointment-agent .
+docker run -p 10000:10000 \
+  -e PORT=10000 \
+  -e GROQ_API_KEY=your_key \
+  -e ADMIN_PASSWORD=your_strong_password \
+  -e ENVIRONMENT=production \
+  -e ALLOWED_ORIGINS=http://localhost:10000 \
+  voice-appointment-agent
+```
+
+- Customer UI & API: `http://localhost:10000/`
+- Admin Dashboard: `http://localhost:10000/admin/`
+
+On Render, deploy as a **Docker** Web Service; Render automatically injects `PORT` (default `10000`) and routes traffic to Nginx.
+
+---
+
 ## Testing & Evaluation
 
 ### Automated Test Suite
